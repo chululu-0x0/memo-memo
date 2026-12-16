@@ -81,3 +81,78 @@ dialog::backdrop{background:#30272b45}
 @media(min-width:840px){body{background:#f8f4f5}#app{border-left:1px solid var(--line);border-right:1px solid var(--line)}.bar-inner{padding-inline:24px}.notes{padding-inline:26px}.search-wrap{padding-inline:26px}.list-meta{padding-inline:28px}.note-body,.note-editor{padding-inline:30px}.note-footer{padding-inline:25px}.list-bottom{padding-inline:26px}}
 @media(max-width:350px){.bar-inner{padding-inline:11px;gap:8px}.bar-title{font-size:17px}.search-wrap,.notes{padding-inline:15px}.note-actions{gap:5px}.action{padding:10px 9px;font-size:13px}}
 .folder-line.active{color:var(--accent);font-weight:650}
+
+/* v1.1: full-screen shell, solid safe area, and folder-first home */
+@font-face{font-family:Mamelon;src:url("fonts/mamelon.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--rose:#efd0d2;--safe-top:env(safe-area-inset-top,0px);font-family:Mamelon,"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;background:var(--rose);font-weight:400}
+html,body{background:var(--rose);overflow:hidden}
+body{position:fixed;inset:0}
+.ios-top-cover{position:fixed;top:0;left:0;right:0;height:var(--safe-top);background:#efd0d2;z-index:150;pointer-events:none;transform:translateZ(0)}
+#app{position:relative;isolation:isolate;background:white}
+#page-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:white}
+.page{display:flex;flex-direction:column;height:100%;width:100%;background:#fff;position:absolute;inset:0;overflow:hidden}
+.page.transition-ghost{pointer-events:none;z-index:2}
+.page.transition-active{z-index:3}
+.bar-inner{grid-template-columns:70px minmax(0,1fr) 70px;gap:6px;padding:0 13px;height:58px}
+.bar-title{text-align:center;font-size:18px;font-weight:400}
+.bar-button{font-weight:400;font-size:15px;min-height:42px;height:42px;justify-self:start;white-space:nowrap}
+.bar-button:last-child{justify-self:end}
+.bar-button.edit{padding:0 13px}
+.bar-button.back{justify-content:flex-start}
+.topbar{background:#efd0d2;border:none;flex:none}
+.search-wrap{padding:13px 16px 11px;background:white}
+.search{border-radius:10px;min-height:43px}
+.search input{height:41px}
+.list-meta{padding-inline:18px;font-weight:400;min-height:36px}
+.text-button{font-weight:400}
+.notes{padding:0 16px 96px}
+.note-row{font-size:16px;font-weight:400;min-height:59px}
+.row-folder{font-size:12px}
+.screen.home .notes{padding:0 0 86px;background:#f6f1f2}
+.screen.home .list-meta{display:none}
+.screen.home .search-wrap{border-bottom:1px solid #f0e8e9}
+.home-group{background:white;padding:0 17px;border-top:1px solid #f1e9ea;border-bottom:1px solid #f1e9ea}
+.home-group+.home-group{margin-top:20px}
+.home-row{width:100%;min-height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;text-align:left;padding:12px 2px;font-size:17px;line-height:1.4}
+.home-row:last-child,.folder-home-row:last-child{border-bottom:0}
+.home-row .row-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-row .folder-count{font-variant-numeric:tabular-nums;color:#96898d;font-size:16px;flex:none}
+.row-arrow{width:7px;height:7px;border-top:1.4px solid #c2aeb2;border-right:1.4px solid #c2aeb2;transform:rotate(45deg);display:inline-block;flex:none;margin:0 3px 0 1px}
+.folder-home-row{display:flex;align-items:center;border-bottom:1px solid var(--line);gap:8px}
+.folder-home-row .home-row{border:0;flex:1;min-width:0}
+.folder-edit{color:var(--accent);padding:0 5px;min-height:44px;font-size:14px}
+.add-folder-row{width:100%;min-height:61px;color:#935762;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:400}
+.home-search-heading{padding:11px 18px;background:#f6f1f2;font-size:13px;color:var(--soft)}
+.home-group .note-row{padding-inline:2px}
+.empty{top:47%}
+.fab{position:absolute;right:17px;bottom:calc(17px + var(--safe-bottom));width:54px;height:54px;border-radius:50%;background:#db9fa5;color:#fff;z-index:10;box-shadow:0 4px 12px #8e4c5733;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.fab .plus{width:28px;height:28px}
+.fab .plus:before,.fab .plus:after{width:26px;height:3px;top:13px;left:1px;background:white}
+.fab:active{transform:scale(.96)}
+.fab[hidden]{display:none!important}
+.note-body,.note-editor{font-size:17px;font-weight:400;line-height:1.8;padding:18px 17px 24px;font-family:inherit}
+.action,.sheet-primary,.sheet-row.active,.sheet-head h2{font-weight:400}
+.note-footer{padding-inline:13px}
+.trash-hint{background:#fbf7f7;flex:none;color:#8f7b80;font-size:13px;padding:9px 17px;border-bottom:1px solid var(--line)}
+.trash-hint[hidden]{display:none}
+#splash{font-family:inherit;transition:opacity .24s ease;flex-direction:column}
+#splash.splash-gone{opacity:0;pointer-events:none}
+.splash-inner{text-align:center;transform:translateY(-6px);display:flex;align-items:center;flex-direction:column}
+.splash-paper{width:46px;height:58px;background:#fff9f9;border-radius:7px;display:flex;flex-direction:column;gap:9px;padding:17px 9px 0;margin-bottom:22px}
+.splash-paper i{height:2px;display:block;background:#b6737c;border-radius:2px}
+.splash-paper i:last-child{width:70%}
+.splash-name{font-size:23px;color:#694a50;line-height:1.2;letter-spacing:.04em}
+.splash-loading{font-size:12px;letter-spacing:.06em;color:#91636b;margin-top:13px}
+.splash-loading span{animation:loadingpulse 1s ease infinite}
+@keyframes loadingpulse{0%,100%{opacity:.3}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}.splash-loading span{animation:none}}
+@media(min-width:840px){html,body{background:#f8f4f5}.ios-top-cover{background:#efd0d2}.bar-inner{padding-inline:22px}.notes{padding-inline:25px}.home-group{padding-inline:25px}.search-wrap{padding-inline:25px}.note-body,.note-editor{padding-inline:26px}.fab{right:24px}}
+.bar-inner{grid-template-columns:82px minmax(0,1fr) 82px}
+.bar-button.edit{font-size:14px;padding:0 11px}
+.bar-title{font-size:17px}
+@media(max-width:360px){.bar-inner{grid-template-columns:68px minmax(0,1fr) 68px;gap:4px;padding-inline:9px}.bar-title{font-size:16px}.bar-button.edit{font-size:13px;padding:0 8px}.home-row{font-size:16px}}
+/* Sort control in header for normal lists, and in the list row for recently deleted. */
+.screen:not(.home) .trash-hint[hidden]+.list-meta #sort{visibility:hidden}
+
+.home-row{font-size:18px}.note-row{font-size:17px}.note-body,.note-editor{font-size:18px}.bar-title{font-size:18px}.folder-count{font-size:17px}
+@media(max-width:360px){.home-row{font-size:17px}.bar-title{font-size:16px}}

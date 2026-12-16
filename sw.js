@@ -1,6 +1,12 @@
-const CACHE='momo-memo-shell-v2';
-const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='momo-memo-shell-v5';
+const ASSETS=["./","./index.html","./style.css?v=1.1.2","./app.js?v=1.1.2","./manifest.webmanifest","./icon-192.png","./icon-512.png","./fonts/mamelon.woff2","./startup/1125x2436.png","./startup/1136x640.png","./startup/1170x2532.png","./startup/1179x2556.png","./startup/1206x2622.png","./startup/1242x2208.png","./startup/1242x2688.png","./startup/1260x2736.png","./startup/1284x2778.png","./startup/1290x2796.png","./startup/1320x2868.png","./startup/1334x750.png","./startup/1488x2266.png","./startup/1536x2048.png","./startup/1620x2160.png","./startup/1640x2360.png","./startup/1668x2224.png","./startup/1668x2388.png","./startup/1668x2420.png","./startup/1792x828.png","./startup/2048x1536.png","./startup/2048x2732.png","./startup/2064x2752.png","./startup/2160x1620.png","./startup/2208x1242.png","./startup/2224x1668.png","./startup/2266x1488.png","./startup/2360x1640.png","./startup/2388x1668.png","./startup/2420x1668.png","./startup/2436x1125.png","./startup/2532x1170.png","./startup/2556x1179.png","./startup/2622x1206.png","./startup/2688x1242.png","./startup/2732x2048.png","./startup/2736x1260.png","./startup/2752x2064.png","./startup/2778x1284.png","./startup/2796x1290.png","./startup/2868x1320.png","./startup/640x1136.png","./startup/750x1334.png","./startup/828x1792.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('momo-memo-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('./index.html')));return;}
-e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request)));});
+self.addEventListener('fetch',e=>{
+ const req=e.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin)return;
+ if(req.mode==='navigate'){e.respondWith(fetch(req).then(r=>r.ok?r:caches.match('./index.html')).catch(()=>caches.match('./index.html')));return;}
+ if(req.destination==='font'){
+  e.respondWith(fetch(req).then(r=>{if(r.ok&&!r.headers.get('content-type')?.includes('text/html')){const copy=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(req,copy)));}return r;}).catch(()=>caches.match(req).then(r=>r||Response.error())));return;
+ }
+ e.respondWith(caches.match(req).then(c=>c||fetch(req)));
+});
